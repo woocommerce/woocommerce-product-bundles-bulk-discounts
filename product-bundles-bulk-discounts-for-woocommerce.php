@@ -65,6 +65,13 @@ class WC_PB_Bulk_Discounts {
 	public static $total_min_quantity = 0;
 
 	/**
+	 * Bulk discounts keyed by the configured cart item instance.
+	 *
+	 * @var WeakMap|SplObjectStorage|null
+	 */
+	private static $bundled_item_discounts = null;
+
+	/**
 	 * Plugin URL.
 	 *
 	 * @return string
@@ -558,8 +565,15 @@ class WC_PB_Bulk_Discounts {
 
 						// Store a unique copy of the bundled item to avoid caching issues -- see 'WC_Product_Bundle::get_bundled_item'.
 
-						$bundled_cart_item                = $container[ 'data' ]->get_bundled_item( $cart_item[ 'bundled_item_id' ], 'view', array( 'configuration' => $bundled_items_data ) );
-						$bundled_cart_item->bulk_discount = $discount;
+						$bundled_cart_item = $container[ 'data' ]->get_bundled_item( $cart_item[ 'bundled_item_id' ], 'view', array( 'configuration' => $bundled_items_data ) );
+						if ( ! is_object( $bundled_cart_item ) ) {
+							return $cart_item;
+						}
+
+						if ( null === self::$bundled_item_discounts ) {
+							self::$bundled_item_discounts = class_exists( 'WeakMap', false ) ? new WeakMap() : new SplObjectStorage();
+						}
+						self::$bundled_item_discounts[ $bundled_cart_item ] = $discount;
 
 						WC_PB()->product_data->set( $cart_item[ 'data' ], 'bundled_cart_item', $bundled_cart_item );
 
@@ -715,16 +729,17 @@ class WC_PB_Bulk_Discounts {
 	 */
 	public static function filter_bundled_item_discount( $discount, $bundled_item, $context ) {
 
-		if ( 'cart' !== $context ) {
+		if ( 'cart' !== $context || ! is_object( $bundled_item ) ) {
 			return $discount;
 		}
 
-		if ( empty( $bundled_item->bulk_discount ) ) {
+		$bulk_discount = self::$bundled_item_discounts[ $bundled_item ] ?? null;
+		if ( empty( $bulk_discount ) ) {
 			return $discount;
 		}
 
 		$discount      = (float) $discount;
-		$bulk_discount = (float) $bundled_item->bulk_discount;
+		$bulk_discount = (float) $bulk_discount;
 		$discount      = $bulk_discount + $discount - ( $discount * $bulk_discount ) / 100;
 
 		return $discount;
