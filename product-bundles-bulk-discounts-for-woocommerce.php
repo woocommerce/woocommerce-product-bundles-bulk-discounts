@@ -239,7 +239,7 @@ class WC_PB_Bulk_Discounts {
 	 * @return mixed
 	 */
 	public static function get_discounted_price( $price, $discount ) {
-		return $discount ? round( ( double ) ( ( 100 - $discount ) * $price ) / 100, WC_PB_Product_Prices::get_discounted_price_precision() ) : $price;
+		return $discount ? round( ( float ) ( ( 100 - $discount ) * $price ) / 100, WC_PB_Product_Prices::get_discounted_price_precision() ) : $price;
 	}
 
 	/**
