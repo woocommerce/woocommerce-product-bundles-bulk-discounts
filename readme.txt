@@ -89,6 +89,10 @@ This plugin requires the official [WooCommerce Product Bundles](https://woocomme
 
 == Changelog ==
 
+= 2.0.3 =
+* Fix - Avoid a PHP deprecation when applying bulk discounts in the cart.
+* Fix - Avoid a PHP 8.5 deprecation for a non-canonical cast.
+
 = 2.0.2 =
 * Security - Hardened product CSV exports against malformed bulk discount metadata.
 * Fix - Kept bundle sells working on product pages while Bulk Discounts is active.
