@@ -35,3 +35,16 @@ To discount static/base bundle prices, use the following snippet:
 ### Important
 
 Requires WooCommerce Product Bundles 8.0+.
+
+### ZIP files for automated tests
+
+The tests of Product Bundles can install the real add-on from the releases of this repository, so they do not depend on WordPress.org. The files are for testing only and contain exactly what merchants received. No sign-in is needed to download them. Version 1.2.0 was available on GitHub only, so its ZIP is built from the tag.
+
+| Version | ZIP | SHA-256 |
+| --- | --- | --- |
+| 2.0.3 | [product-bundles-bulk-discounts-for-woocommerce.2.0.3.zip](https://github.com/woocommerce/woocommerce-product-bundles-bulk-discounts/releases/download/2.0.3/product-bundles-bulk-discounts-for-woocommerce.2.0.3.zip) | `5795a7e9636aa9486fd0354bde4eea2923bf33c4aae1ec6ca39947fb50a472dc` |
+| 1.4.1 | [product-bundles-bulk-discounts-for-woocommerce.1.4.1.zip](https://github.com/woocommerce/woocommerce-product-bundles-bulk-discounts/releases/download/1.4.1/product-bundles-bulk-discounts-for-woocommerce.1.4.1.zip) | `f7b17ee7c454c4553788ce44b73e3f2945733400c1ae9a2e57a2d146d6525602` |
+| 1.3.0 | [product-bundles-bulk-discounts-for-woocommerce.1.3.0.zip](https://github.com/woocommerce/woocommerce-product-bundles-bulk-discounts/releases/download/1.3.0/product-bundles-bulk-discounts-for-woocommerce.1.3.0.zip) | `0420165f1c8ca344507c03192fe9224638215b90a136508b08a3057b2910356e` |
+| 1.2.0 | [woocommerce-product-bundles-bulk-discounts.1.2.0.zip](https://github.com/woocommerce/woocommerce-product-bundles-bulk-discounts/releases/download/1.2.0/woocommerce-product-bundles-bulk-discounts.1.2.0.zip) | `6211278cc48b6acaf989617f518a10c6fd7ba80ba399aff827f917a3d974b207` |
+
+In a test job, download the file with `curl -fsSL -O <link>` and compare its checksum before you install it.
