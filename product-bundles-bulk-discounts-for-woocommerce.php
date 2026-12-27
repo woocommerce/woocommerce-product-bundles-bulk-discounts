@@ -563,9 +563,14 @@ class WC_PB_Bulk_Discounts {
 
 					if ( 'filters' === WC_PB_Product_Prices::get_bundled_cart_item_discount_method() ) {
 
-						// Store a unique copy of the bundled item to avoid caching issues -- see 'WC_Product_Bundle::get_bundled_item'.
+						if ( version_compare( WC_PB()->version, '8.1.0', '<' ) || WC_PB()->compatibility->is_composited_cart_item( $container ) ) {
+							// The member discount is added again when the cart reads the price. Use a unique copy without it -- see 'WC_Product_Bundle::get_bundled_item'.
+							$bundled_cart_item = $container[ 'data' ]->get_bundled_item( $cart_item[ 'bundled_item_id' ], 'view', array( 'configuration' => $bundled_items_data ) );
+						} else {
+							// The item that Product Bundles prepared for the cart. Its discount includes the member discount.
+							$bundled_cart_item = WC_PB()->product_data->get( $cart_item[ 'data' ], 'bundled_cart_item' );
+						}
 
-						$bundled_cart_item = $container[ 'data' ]->get_bundled_item( $cart_item[ 'bundled_item_id' ], 'view', array( 'configuration' => $bundled_items_data ) );
 						if ( ! is_object( $bundled_cart_item ) ) {
 							return $cart_item;
 						}
