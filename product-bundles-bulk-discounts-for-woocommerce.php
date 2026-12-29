@@ -3,7 +3,7 @@
 * Plugin Name: Product Bundles - Bulk Discounts
 * Plugin URI: https://docs.woocommerce.com/document/bundles/bundles-extensions/#bulk-discounts
 * Description: Bulk quantity discounts for WooCommerce Product Bundles.
-* Version: 2.0.3
+* Version: 2.1.0
 * Author: WooCommerce
 * Author URI: https://woocommerce.com/
 *
@@ -11,11 +11,11 @@
 * Domain Path: /languages/
 *
 * Requires at least: 6.2
-* Tested up to: 6.6
+* Tested up to: 7.2
 * Requires PHP: 7.4
 
 * WC requires at least: 8.2
-* WC tested up to: 9.1
+* WC tested up to: 11.4
 *
 * Copyright: © 2017-2024 WooCommerce.
 * License: GNU General Public License v3.0
@@ -34,7 +34,7 @@ class WC_PB_Bulk_Discounts {
 	 *
 	 * @var string
 	 */
-	public static $version = '2.0.3';
+	public static $version = '2.1.0';
 
 	/**
 	 * Min required PB version.
@@ -42,6 +42,13 @@ class WC_PB_Bulk_Discounts {
 	 * @var string
 	 */
 	public static $req_pb_version = '8.0';
+
+	/**
+	 * First Product Bundles version with this feature built in.
+	 *
+	 * @var string
+	 */
+	public static $merged_pb_version = '8.10.0';
 
 	/**
 	 * PB URL.
@@ -94,6 +101,9 @@ class WC_PB_Bulk_Discounts {
 	 */
 	public static function init() {
 		add_action( 'plugins_loaded', array( __CLASS__, 'load_plugin' ) );
+
+		// Declare HPOS compatibility here: newer versions of Product Bundles unhook the callback above.
+		add_action( 'before_woocommerce_init', array( __CLASS__, 'declare_hpos_compatibility' ) );
 	}
 
 	/**
@@ -106,6 +116,20 @@ class WC_PB_Bulk_Discounts {
 			add_action( 'admin_notices', array( __CLASS__, 'version_notice' ) );
 			return false;
 		}
+
+		// Bulk discounts are built into Product Bundles from this version on, so there is nothing to do here.
+		if ( version_compare( WC_PB()->version, self::$merged_pb_version ) >= 0 ) {
+			return false;
+		}
+
+		// Product Bundles is active, but stopped at its own WooCommerce version check.
+		if ( ! class_exists( 'WC_PB_Product_Prices' ) ) {
+			return false;
+		}
+
+		// Tell stores with an older Product Bundles that this is the last planned release.
+		add_action( 'admin_notices', array( __CLASS__, 'retirement_notice' ) );
+		add_action( 'wp_ajax_wc_pb_bulk_discounts_dismiss_retirement_notice', array( __CLASS__, 'dismiss_retirement_notice' ) );
 
 		/*
 		 * Admin.
@@ -168,9 +192,6 @@ class WC_PB_Bulk_Discounts {
 		// Parameters passed to the script.
 		add_filter( 'woocommerce_bundle_front_end_params', array( __CLASS__, 'add_front_end_params' ), 10, 1 );
 
-		// Declare HPOS compatibility.
-		add_action( 'before_woocommerce_init', array( __CLASS__, 'declare_hpos_compatibility' ) );
-
 		// Localization.
 		add_action( 'init', array( __CLASS__, 'localize_plugin' ) );
 	}
@@ -182,6 +203,53 @@ class WC_PB_Bulk_Discounts {
 	 */
 	public static function localize_plugin() {
 		load_plugin_textdomain( 'woocommerce-product-bundles-bulk-discounts', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+	}
+
+	/**
+	 * Tell stores with an older Product Bundles that this is the last planned release.
+	 *
+	 * @since 2.1.0
+	 *
+	 * @return void
+	 */
+	public static function retirement_notice() {
+
+		$screen = get_current_screen();
+
+		if ( ! $screen || ! in_array( $screen->id, array( 'plugins', 'edit-product', 'product' ), true ) || ! current_user_can( 'activate_plugins' ) || get_option( 'wc_pb_bulk_discounts_retirement_notice_dismissed' ) ) {
+			return;
+		}
+
+		/* translators: 1: version of Product Bundles, 2: URL of the documentation */
+		$notice = sprintf( __( '<strong>Bulk discounts</strong> are built into <strong>Product Bundles %1$s</strong> and newer. The <strong>Product Bundles - Bulk Discounts</strong> plugin keeps working with your current version, but this is its last planned release. Its WordPress.org listing closes in February 2027. Keep it active until you run Product Bundles %1$s or newer and have checked that the feature works there. Then you can remove it. <a href="%2$s" target="_blank">Learn more</a>', 'woocommerce-product-bundles-bulk-discounts' ), self::$merged_pb_version, 'https://woocommerce.com/document/bundles/bundles-extensions/#bulk-discounts' );
+
+		echo '<div id="wc_pb_bulk_discounts_retirement_notice" class="notice notice-info is-dismissible"><p>' . wp_kses_post( $notice ) . '</p></div>';
+
+		wp_print_inline_script_tag(
+			sprintf(
+				'jQuery( function( $ ) { $( "#wc_pb_bulk_discounts_retirement_notice" ).on( "click", ".notice-dismiss", function() { $.post( ajaxurl, { action: "wc_pb_bulk_discounts_dismiss_retirement_notice", security: "%s" } ); } ); } );',
+				esc_js( wp_create_nonce( 'wc_pb_bulk_discounts_dismiss_retirement_notice' ) )
+			)
+		);
+	}
+
+	/**
+	 * Keep the retirement notice hidden on this site.
+	 *
+	 * @since 2.1.0
+	 *
+	 * @return void
+	 */
+	public static function dismiss_retirement_notice() {
+
+		check_ajax_referer( 'wc_pb_bulk_discounts_dismiss_retirement_notice', 'security' );
+
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			wp_die( -1, 403 );
+		}
+
+		update_option( 'wc_pb_bulk_discounts_retirement_notice_dismissed', 'yes', false );
+		wp_die();
 	}
 
 	/**

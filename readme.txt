@@ -3,20 +3,28 @@
 Contributors: automattic, woocommerce, SomewhereWarm
 Tags: woocommerce, bundles, bulk, discount, rules
 Requires at least: 6.2
-Tested up to: 6.6
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.3
+Stable tag: 2.1.0
 WC requires at least: 8.2
-WC tested up to: 9.1
+WC tested up to: 11.4
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Free mini-extension for WooCommerce Product Bundles that allows you to offer bulk quantity discounts.
+Now built into Product Bundles 8.10.0. This listing closes in February 2027.
 
 
 == Description ==
 
-Free mini-extension for the official [WooCommerce Product Bundles](https://woocommerce.com/products/product-bundles/) extension that allows you to create [bulk discount](https://docs.woocommerce.com/document/bundles/bundles-use-case-sell-in-bulk/) rules. Use it to offer higher discounts when customers purchase more items in a Product Bundle.
+**Bulk discounts are now built into Product Bundles 8.10.0.** With that version or newer, you no longer need this plugin. Keep this plugin active until you run that version or newer and have checked that the feature works. Then deactivate and delete it. Your discounts keep working. Nothing is removed automatically.
+
+If you already removed this plugin, update Product Bundles and turn on **Bulk discounts** under WooCommerce > Settings > Products > Product Bundles. Your saved discounts are still there.
+
+If this plugin works with your current version of Product Bundles, you can keep using both. The plugin gets no new features, and only fixes for serious security problems until this listing closes.
+
+**This listing closes in February 2027.** After that, the plugin gets no updates and is no longer offered in the WordPress.org plugin directory. It keeps working on stores that have it, with their current version of Product Bundles.
+
+Free mini-extension for the official [WooCommerce Product Bundles](https://woocommerce.com/products/product-bundles/) extension that allows you to create [bulk discount](https://woocommerce.com/document/bundles/bundles-use-case-sell-in-bulk/) rules. Use it to offer higher discounts when customers purchase more items in a Product Bundle.
 
 Compared to rule-based or coupon-based approaches, Product Bundles with bulk discount rules are:
 
@@ -25,17 +33,12 @@ Compared to rule-based or coupon-based approaches, Product Bundles with bulk dis
 
 Additionally, WooCommerce product revenue reports make it easier for you to track the performance of bundles with bulk discount rules.
 
-**Important**: This plugin requires the official [WooCommerce Product Bundles](https://woocommerce.com/products/product-bundles/) extension. Before installing this plugin, please ensure that you are running the latest versions of both **WooCommerce** and **WooCommerce Product Bundles**.
-
-**Note**: This experimental plugin has been created to validate and refine a feature that may be rolled into WooCommerce Product Bundles -- or dropped! -- in the future.
-
-**Important**: The code in this plugin is provided "as is". Support via the WordPress.org forum is provided on a **voluntary** basis only. If you have an active subscription for WooCommerce Product Bundles, please be aware that WooCommerce Support may not be able to assist you with this experimental plugin.
+**Important**: This plugin requires the official [WooCommerce Product Bundles](https://woocommerce.com/products/product-bundles/) extension. You need this plugin only with Product Bundles older than 8.10.0.
 
 == Documentation ==
 
 To add bulk discounts to a Product Bundle:
 
-* Ensure that you are running the latest versions of both **WooCommerce** and **WooCommerce Product Bundles**.
 * Install and activate this plugin.
 * Navigate to **Product Data > Bundled Products**
 * Create some discount tiers using the **Bulk Discounts** field.
@@ -78,7 +81,7 @@ Want to contribute? Please submit issue reports and pull requests on [GitHub](ht
 
 == Installation ==
 
-This plugin requires the official [WooCommerce Product Bundles](https://woocommerce.com/products/product-bundles/) extension. Before installing this plugin, please ensure that you are running the latest versions of both **WooCommerce** and **WooCommerce Product Bundles**.
+This plugin requires the official [WooCommerce Product Bundles](https://woocommerce.com/products/product-bundles/) extension. You need this plugin only with Product Bundles older than 8.10.0.
 
 
 == Screenshots ==
@@ -88,6 +91,11 @@ This plugin requires the official [WooCommerce Product Bundles](https://woocomme
 
 
 == Changelog ==
+
+= 2.1.0 =
+* Important - Last planned release. Bulk discounts are now built into Product Bundles 8.10.0.
+* Fix - Keep the member discount when a bulk discount applies in the cart.
+* Fix - Fixed a fatal error when Product Bundles is active, but does not support the installed version of WooCommerce.
 
 = 2.0.3 =
 * Fix - Avoid a PHP deprecation when applying bulk discounts in the cart.
@@ -178,6 +186,9 @@ This plugin requires the official [WooCommerce Product Bundles](https://woocomme
 
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+Last planned release. Bulk discounts are now part of Product Bundles 8.10.0. Keep this plugin active until you run that version or newer and have checked that the feature works. Then deactivate and delete it. Your settings and data are kept.
 
 = 1.3.9 =
 Added support for the WooCommerce Importer/Exporter.
