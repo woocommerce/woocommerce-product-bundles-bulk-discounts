@@ -1,48 +1,60 @@
-# Copyright (C) 2024 WooCommerce
+# Copyright (C) 2026 WooCommerce
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Product Bundles - Bulk Discounts 2.0.3\n"
+"Project-Id-Version: Product Bundles - Bulk Discounts 2.1.0\n"
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/woocommerce-product-bundles-bulk-"
 "discounts\n"
-"POT-Creation-Date: 2024-09-19 06:24:19+00:00\n"
+"POT-Creation-Date: 2026-12-29 20:39:00+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2024-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "X-Generator: grunt-wp-i18n 1.0.3\n"
 
-#: product-bundles-bulk-discounts-for-woocommerce.php:288
-#: product-bundles-bulk-discounts-for-woocommerce.php:301
-#: product-bundles-bulk-discounts-for-woocommerce.php:393
-msgid "Line <strong> %s </strong> not saved. Invalid format."
-msgstr ""
-
-#: product-bundles-bulk-discounts-for-woocommerce.php:335
-#: product-bundles-bulk-discounts-for-woocommerce.php:344
-#: product-bundles-bulk-discounts-for-woocommerce.php:352
-msgid "Line <strong> %s </strong> not saved. Overlapping data."
+#: product-bundles-bulk-discounts-for-woocommerce.php:224
+#. translators: 1: version of Product Bundles, 2: URL of the documentation
+msgid ""
+"<strong>Bulk discounts</strong> are built into <strong>Product Bundles "
+"%1$s</strong> and newer. The <strong>Product Bundles - Bulk "
+"Discounts</strong> plugin keeps working with your current version, but this "
+"is its last planned release. Its WordPress.org listing closes in February "
+"2027. Keep it active until you run Product Bundles %1$s or newer and have "
+"checked that the feature works there. Then you can remove it. <a "
+"href=\"%2$s\" target=\"_blank\">Learn more</a>"
 msgstr ""
 
 #: product-bundles-bulk-discounts-for-woocommerce.php:364
+#: product-bundles-bulk-discounts-for-woocommerce.php:377
+#: product-bundles-bulk-discounts-for-woocommerce.php:469
+msgid "Line <strong> %s </strong> not saved. Invalid format."
+msgstr ""
+
+#: product-bundles-bulk-discounts-for-woocommerce.php:411
+#: product-bundles-bulk-discounts-for-woocommerce.php:420
+#: product-bundles-bulk-discounts-for-woocommerce.php:428
+msgid "Line <strong> %s </strong> not saved. Overlapping data."
+msgstr ""
+
+#: product-bundles-bulk-discounts-for-woocommerce.php:440
 msgid "Line <strong> %s </strong> not saved. Invalid discount."
 msgstr ""
 
-#: product-bundles-bulk-discounts-for-woocommerce.php:431
+#: product-bundles-bulk-discounts-for-woocommerce.php:507
 msgid ""
 "<strong>Product Bundles &ndash; Bulk Discounts</strong> requires <a "
 "href=\"%1$s\" target=\"_blank\">WooCommerce Product Bundles</a> version "
 "<strong>%2$s</strong> or higher."
 msgstr ""
 
-#: product-bundles-bulk-discounts-for-woocommerce.php:448
+#: product-bundles-bulk-discounts-for-woocommerce.php:524
 msgid "Bulk Discounts"
 msgstr ""
 
-#: product-bundles-bulk-discounts-for-woocommerce.php:449
+#: product-bundles-bulk-discounts-for-woocommerce.php:525
 msgid ""
 "Define bulk discounts by adding one discount rule per line in either: i) "
 "quantity range format, e.g. <strong>1 - 5 | 5</strong>, ii) single quantity "
@@ -51,19 +63,19 @@ msgid ""
 "expressed in % only."
 msgstr ""
 
-#: product-bundles-bulk-discounts-for-woocommerce.php:833
+#: product-bundles-bulk-discounts-for-woocommerce.php:922
 msgid "%s <small>(before discount)</small>"
 msgstr ""
 
-#: product-bundles-bulk-discounts-for-woocommerce.php:929
+#: product-bundles-bulk-discounts-for-woocommerce.php:1030
 msgid "Subtotal: "
 msgstr ""
 
-#: product-bundles-bulk-discounts-for-woocommerce.php:930
+#: product-bundles-bulk-discounts-for-woocommerce.php:1031
 msgid "Discount: "
 msgstr ""
 
-#: product-bundles-bulk-discounts-for-woocommerce.php:931
+#: product-bundles-bulk-discounts-for-woocommerce.php:1032
 msgid "%s%%"
 msgstr ""
 
@@ -89,7 +101,7 @@ msgstr ""
 msgid "https://woocommerce.com/"
 msgstr ""
 
-#: product-bundles-bulk-discounts-for-woocommerce.php:932
+#: product-bundles-bulk-discounts-for-woocommerce.php:1033
 msgctxt "\"Discount\" string followed by value"
 msgid "%1$s%2$s"
 msgstr ""
